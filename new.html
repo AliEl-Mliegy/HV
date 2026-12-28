@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مترجم لغة الإشارة العربية</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.3.1675466124/drawing_utils.js"></script>
+
+    <link rel="stylesheet" href="new.css">
+</head>
+<body>
+
+    <h1>مترجم لغة الإشارة العربية</h1>
+
+    <div class="app">
+
+        <div class="panel">
+
+            <div class="row">
+                <button id="camBtn" class="primary">فتح الكاميرا</button>
+
+                <select id="facing">
+                    <option value="user">أمامية</option>
+                    <option value="environment">خلفية</option>
+                </select>
+
+                <button id="autoBtn" class="primary">تلقائي: نعم</button>
+                <button id="themeBtn">الوضع: داكن</button>
+            </div>
+
+            <div id="cam" class="cam">
+                <video id="video" playsinline muted></video>
+                <canvas id="canvas"></canvas>
+            </div>
+
+            <div class="bar">
+                <i id="prog"></i>
+            </div>
+
+            <div class="meta">
+                <div>الحرف: <b id="charOut">—</b> | <span id="msgOut">جاهز</span></div>
+                <div id="fingerOut">الأصابع: —</div>
+                <div id="moveOut">الحركة: —</div>
+            </div>
+
+            <div class="row">
+                <button id="addBtn" class="primary">تأكيد الحرف</button>
+                <button id="spaceBtn">مسافة</button>
+                <button id="backBtn">حذف</button>
+                <button id="clearBtn" class="danger">مسح</button>
+            </div>
+
+            <div id="word" class="word"></div>
+
+            <div class="row">
+                <select id="letterSel"></select>
+                <button id="trainBtn">علّم هذا الحرف</button>
+                <button id="forgetBtn">انسَ هذا الحرف</button>
+            </div>
+
+            <div id="trainOut"></div>
+
+        </div>
+
+        <div class="panel">
+
+            <label>
+                رفع صورة الإشارات
+                <input id="fileInput" type="file" accept="image/*" hidden>
+            </label>
+
+            <img id="chartImg" src="a.jpeg" alt="الأبجدية العربية">
+
+        </div>
+
+    </div>
+
+    <script src="new.js"></script>
+</body>
+</html>
